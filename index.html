@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>VinPrompts — Home</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="theme-dark">
+  <nav class="nav">
+    <a class="brand" href="index.html">
+      <img src="assets/logo-vp.svg" alt="VP logo" class="logo-small">
+      <span class="brand-text">VINPROMPTS</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="library.html">Library</a>
+      <a href="generate.html">Generate</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="logo-wrap">
+        <img src="assets/logo-vp.svg" alt="VP logo" class="logo-hero">
+      </div>
+      <h1 class="hero-title">VINPROMPTS</h1>
+      <p class="hero-sub">Curated AI prompts — Neon • Cinematic • 3D • Fantasy</p>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="library.html">Browse Prompts</a>
+        <a class="btn btn-ghost" href="generate.html">Generate Images</a>
+      </div>
+    </div>
+    <!-- animated butterfly -->
+    <div class="butterfly-wrap">
+      <!-- include SVG inline for animation control -->
+      <object type="image/svg+xml" data="assets/butterfly.svg" class="butterfly" aria-label="butterfly"></object>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="featured">
+      <h2 class="section-title">Featured Prompts</h2>
+      <div id="featured-grid" class="grid"></div>
+    </section>
+
+    <section class="video-coming">
+      <h2 class="section-title">Video Prompts — Coming Soon 🎥</h2>
+      <p class="muted">We're building a Video Prompts section. Coming soon: sample videos, export packs and templates.</p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div>© <span id="year"></span> VinPrompts — Built for creators</div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    async function loadFeatured(){
+      const prompts = await fetchPrompts();
+      const featured = prompts.slice(0,4);
+      const el = document.getElementById('featured-grid');
+      el.innerHTML = '';
+      featured.forEach(p=>{
+        const card = document.createElement('div');
+        card.className = 'prompt-card';
+        card.innerHTML = `<img class="preview" src="${p.preview||'assets/previews/p1.svg'}" alt="preview">
+                          <h4>${escapeHtml(p.title)}</h4>
+                          <p class="muted">${escapeHtml((p.category||[]).join(', '))}</p>
+                          <p class="prompt-text">${escapeHtml(truncate(p.text,120))}</p>
+                          <div class="card-actions">
+                            <button class="btn btn-small copy-btn" data-text="${escapeAttr(p.text)}">Copy</button>
+                          </div>`;
+        el.appendChild(card);
+      });
+      wireCopyButtons(el);
+    }
+    loadFeatured();
+  </script>
+</body>
+</html>

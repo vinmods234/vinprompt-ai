@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="VinPrompts VP logo">
+  <defs>
+    <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#00e5ff"/><stop offset="1" stop-color="#9b59ff"/></linearGradient>
+    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <g transform="translate(20,20)">
+    <g fill="#020203" opacity="0.12"><path d="M10 10 L58 10 L72 60 L30 60 Z" transform="translate(8,18)"/><path d="M90 10 L122 10 L92 60 L64 60 Z" transform="translate(14,18)"/></g>
+    <g filter="url(#softGlow)"><path d="M10 10 L30 80 L48 10 L62 10 L34 90 L16 10 Z" fill="url(#g1)"/><path d="M78 10 L108 10 C122 10 132 20 132 34 C132 48 122 58 108 58 L78 58 Z M78 58 L78 90 L98 90 L98 58 L108 58 C122 58 132 48 132 34 C132 20 122 10 108 10 L98 10 L78 10 Z" fill="url(#g1)"/></g>
+  </g>
+</svg>

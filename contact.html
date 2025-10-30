@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Contact — VinPrompts</title><link rel="stylesheet" href="css/style.css"></head>
+<body class="theme-dark">
+<nav class="nav"><a class="brand" href="index.html"><img src="assets/logo-vp.svg" alt="VP logo" class="logo-small"><span class="brand-text">VINPROMPTS</span></a><div class="nav-links"><a href="index.html">Home</a><a href="library.html">Library</a><a href="generate.html">Generate</a><a href="about.html">About</a><a href="contact.html" class="active">Contact</a></div></nav>
+<main class="container"><section class="contact-grid"><div class="card"><h2>Contact</h2><p>Have feedback or want to contribute prompts? Send a message.</p><form id="contactForm"><label>Name</label><input class="input" id="cname" required><label>Email</label><input class="input" id="cemail" type="email" required><label>Message</label><textarea class="input" id="cmsg" rows="6" required></textarea><button class="btn btn-primary" type="submit">Send</button></form></div><div class="card"><h3>Quick Links</h3><ul><li><a href="library.html">Browse Prompts</a></li></ul><h3>Developer</h3><p>Vin — <a href="mailto:your-email@example.com">your-email@example.com</a></p></div></section></main>
+<footer class="site-footer">© <span id="y2"></span> VinPrompts</footer>
+<script src="js/main.js"></script><script>document.getElementById('y2').textContent=new Date().getFullYear();document.getElementById('contactForm').addEventListener('submit',e=>{e.preventDefault();alert('Thanks! Message captured locally.');e.target.reset();});</script>
+</body>
+</html>

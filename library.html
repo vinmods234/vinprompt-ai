@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>VinPrompts — Library</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="theme-dark">
+  <nav class="nav">
+    <a class="brand" href="index.html">
+      <img src="assets/logo-vp.svg" alt="VP logo" class="logo-small">
+      <span class="brand-text">VINPROMPTS</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="library.html" class="active">Library</a>
+      <a href="generate.html">Generate</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="controls-row">
+      <input id="search" class="input" placeholder="Search prompts, tags or text..." />
+      <select id="categorySelect" class="input">
+        <option value="">All Categories</option>
+      </select>
+      <button id="addLocal" class="btn">+ Add Local Prompt</button>
+    </section>
+
+    <section>
+      <div id="filters" class="filter-list"></div>
+      <div id="grid" class="grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>© <span id="year2"></span> VinPrompts</div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    document.getElementById('year2').textContent = new Date().getFullYear();
+    (async function initLibrary(){
+      const prompts = await fetchPrompts();
+      window.allPrompts = prompts;
+      renderCategoryOptions(prompts);
+      renderFilters(prompts);
+      renderGrid(prompts);
+
+      document.getElementById('search').addEventListener('input', e=>{
+        const q = e.target.value.trim().toLowerCase();
+        const cat = document.getElementById('categorySelect').value;
+        const items = filterPrompts(window.allPrompts, q, cat);
+        renderGrid(items);
+      });
+
+      document.getElementById('categorySelect').addEventListener('change', e=>{
+        const q = document.getElementById('search').value.trim().toLowerCase();
+        const cat = e.target.value;
+        const items = filterPrompts(window.allPrompts, q, cat);
+        renderGrid(items);
+      });
+
+      document.getElementById('addLocal').addEventListener('click', ()=>{
+        const title = prompt('Prompt title:');
+        if(!title) return;
+        const text = prompt('Prompt text (the actual prompt):');
+        if(!text) return;
+        const tags = prompt('Categories/tags (comma separated):','fantasy, cinematic').split(',').map(s=>s.trim()).filter(Boolean);
+        const id = Date.now();
+        window.allPrompts.unshift({id,title,text,category:tags, preview:'assets/previews/p1.svg'});
+        renderCategoryOptions(window.allPrompts);
+        renderFilters(window.allPrompts);
+        renderGrid(window.allPrompts);
+      });
+
+    })();
+  </script>
+</body>
+</html>

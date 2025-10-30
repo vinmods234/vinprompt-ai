@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="b1" x1="0" x2="1"><stop offset="0" stop-color="#00e5ff"/><stop offset="1" stop-color="#9b59ff"/></linearGradient>
+  </defs>
+  <g transform="translate(100,100)">
+    <g id="butterfly">
+      <path d="M-10 0 C-60 -20 -60 -70 -10 -80 C0 -85 10 -80 20 -70 C70 -40 70 10 20 40 C10 50 0 55 -10 60 C-60 70 -60 20 -10 0 Z" fill="url(#b1)" opacity="0.95"/>
+      <path d="M10 0 C60 -20 60 -70 10 -80 C0 -85 -10 -80 -20 -70 C-70 -40 -70 10 -20 40 C-10 50 0 55 10 60 C60 70 60 20 10 0 Z" fill="#00ffd5" opacity="0.9"/>
+      <circle cx="0" cy="0" r="3" fill="#061018"/>
+    </g>
+  </g>
+</svg>

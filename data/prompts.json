@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "title": "Cinematic Neon City",
+    "text": "ultra-detailed cyberpunk city at night, neon reflections, fog, volumetric lighting --v5",
+    "category": [
+      "cinematic",
+      "neon"
+    ],
+    "preview": "assets/previews/p1.svg"
+  },
+  {
+    "id": 2,
+    "title": "3D Metallic Robot",
+    "text": "high-poly 3D render of a futuristic robot, chrome metal, rim lighting --ar 3:4",
+    "category": [
+      "3d",
+      "metallic"
+    ],
+    "preview": "assets/previews/p2.svg"
+  },
+  {
+    "id": 3,
+    "title": "Dreamy Fantasy Landscape",
+    "text": "epic fantasy valley with waterfalls, floating islands, painterly, wide-angle --v5",
+    "category": [
+      "fantasy",
+      "landscape"
+    ],
+    "preview": "assets/previews/p3.svg"
+  },
+  {
+    "id": 4,
+    "title": "Neon Portrait",
+    "text": "portrait of a woman with neon face paint, cinematic rim light, shallow depth of field --ar 2:3",
+    "category": [
+      "portrait",
+      "neon"
+    ],
+    "preview": "assets/previews/p4.svg"
+  }
+]

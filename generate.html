@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>VinPrompts — Generate</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .generator-hero{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap;margin-bottom:18px}
+    .gen-panel{flex:1;min-width:300px;background:var(--card);padding:16px;border-radius:12px}
+    .gen-iframe{flex:2;min-width:360px}
+    .embed-note{color:var(--muted);font-size:13px;margin-top:8px}
+  </style>
+</head>
+<body class="theme-dark">
+  <nav class="nav">
+    <a class="brand" href="index.html">
+      <img src="assets/logo-vp.svg" alt="VP logo" class="logo-small">
+      <span class="brand-text">VINPROMPTS</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="library.html">Library</a>
+      <a href="generate.html" class="active">Generate</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <h2 class="section-title">Generate with AI</h2>
+
+    <div class="generator-hero">
+      <div class="gen-panel">
+        <h3>Free Generator (Hailuo)</h3>
+        <p class="muted">Use Hailuo AI directly inside this panel — free and instant. The embed is provided by Hailuo and users may need to sign in on their side.</p>
+        <a class="btn btn-primary" href="#embed">Open Hailuo Embed</a>
+        <div class="embed-note">Tip: paste one of the prompts from the Library, or type your own prompt below.</div>
+        <textarea id="quickPrompt" class="input" rows="4" placeholder="Type a prompt..."></textarea>
+        <button id="pasteToEmbed" class="btn" style="margin-top:8px">Paste into Hailuo (if supported)</button>
+      </div>
+
+      <div class="gen-iframe" id="embed">
+        <!-- Hailuo embed iframe -->
+        <iframe src="https://hailuoai.com/image-generator" width="100%" height="560" style="border:none;border-radius:12px;"></iframe>
+      </div>
+    </div>
+
+    <section>
+      <h3>Pro Generator (Coming Soon)</h3>
+      <p class="muted">Planned: integrated API generation (OpenAI / Stability). This will require an account and backend.</p>
+      <button class="btn btn-ghost" disabled>Pro Generator (Coming Soon)</button>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">© <span id="yr"></span> VinPrompts</footer>
+  <script src="js/main.js"></script>
+  <script>
+    document.getElementById('yr').textContent = new Date().getFullYear();
+    document.getElementById('pasteToEmbed').addEventListener('click', ()=>{
+      alert('If Hailuo supports quick paste via the embed, this button can be wired later. For now, copy the text and paste inside the Hailuo interface.');
+    });
+  </script>
+</body>
+</html>
